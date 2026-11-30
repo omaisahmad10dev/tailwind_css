@@ -7,22 +7,22 @@
     <title>Drobox</title>
     <style>
       .marquee-track {
-  animation: scrollLeftContinuous 20s linear infinite;
-  will-change: transform;
-}
+        animation: leftToRightCycle 30s linear 7 forwards;
+        will-change: transform;
+      }
 
-.marquee-track.paused {
-  animation-play-state: paused;
-}
+      .marquee-track.paused {
+        animation-play-state: paused;
+      }
 
-@keyframes scrollLeftContinuous {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
+      @keyframes leftToRightCycle {
+        0% {
+          transform: translateX(50%);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
     </style>
   </head>
   <body class="bg-gray-100">
@@ -134,9 +134,9 @@
 
     <!-- main section -->
 
-    <main class="w-full min-h-screen overflow-x-hidden flex flex-col px-4">
+    <main class="w-full min-h-screen overflow-x-hidden flex flex-col">
       <!-- hero section -->
-      <section class="hero flex flex-col md:flex-row mt-8">
+      <section class="hero flex flex-col md:flex-row mt-8 px-4">
         <div class="right flex flex-col mt-4 w-full md:w-1/2 mr-6">
           <div>
             <h1 class="text-3xl mt-6 font-bold text-[#1E1919]">
@@ -185,149 +185,385 @@
       </section>
 
       <!-- registeration section -->
-      <section class="registering ">
-        <div class="mt-22  ">
-          <h1 class="flex justify-center  text-center font-bold text-xl font-serif">
+      <section class="registering">
+        <div class="mt-22">
+          <h1
+            class="flex justify-center text-center font-bold text-xl font-serif"
+          >
             Join the over 700 million registered users who trust Dropbox
           </h1>
         </div>
 
-        <div class="photo flex">
-          <div class="photo w-full overflow-hidden">
-            <div class="photo w-full overflow-hidden py-6">
-              <ul
-                id="logoMarquee"
-                class="marquee-track flex w-max items-center gap-12"
+        <div class="photo mx-auto flex w-full max-w-7xl overflow-hidden py-6">
+          <ul
+            id="logoMarquee"
+            class="marquee-track flex w-max items-center gap-12 list-none"
+          >
+            <!-- Set 1 -->
+            <li>
+              <img
+                src="images/mecleran.svg"
+                alt="McLaren"
+                class="w-auto max-w-none shrink-0 object-contain"
+              />
+            </li>
+            <li>
+              <img
+                src="images/crunch.svg"
+                alt="Crunch"
+                class="w-auto max-w-none shrink-0 object-contain"
+              />
+            </li>
+            <li>
+              <img
+                src="images/cirque.svg"
+                alt="Cirque du Soleil"
+                class="w-auto max-w-none shrink-0 object-contain"
+              />
+            </li>
+            <li>
+              <img
+                src="images/wag.svg"
+                alt="Wag!"
+                class="w-auto max-w-none shrink-0 object-contain"
+              />
+            </li>
+            <li>
+              <img
+                src="images/hydro.svg"
+                alt="Hydro Flask"
+                class="w-auto max-w-none shrink-0 object-contain"
+              />
+            </li>
+            <li>
+              <img
+                src="images/kata.svg"
+                alt="Kata"
+                class="w-auto max-w-none shrink-0 object-contain"
+              />
+            </li>
+            <li>
+              <img
+                src="images/zoom.svg"
+                alt="Zoom"
+                class="w-auto max-w-none shrink-0 object-contain"
+              />
+            </li>
+            <li>
+              <img
+                src="images/lincon.svg"
+                alt="Lincoln Center"
+                class="w-auto max-w-none shrink-0 object-contain"
+              />
+            </li>
+
+            <!-- Set 2 (Seamless infinite loop ke liye duplicate) -->
+            <li aria-hidden="true">
+              <img
+                src="images/mecleran.svg"
+                alt=""
+                class="w-auto max-w-none shrink-0 object-contain"
+              />
+            </li>
+            <li aria-hidden="true">
+              <img
+                src="images/crunch.svg"
+                alt=""
+                class="w-auto max-w-none shrink-0 object-contain"
+              />
+            </li>
+            <li aria-hidden="true">
+              <img
+                src="images/cirque.svg"
+                alt=""
+                class="w-auto max-w-none shrink-0 object-contain"
+              />
+            </li>
+            <li aria-hidden="true">
+              <img
+                src="images/wag.svg"
+                alt=""
+                class="w-auto max-w-none shrink-0 object-contain"
+              />
+            </li>
+            <li aria-hidden="true">
+              <img
+                src="images/hydro.svg"
+                alt=""
+                class="w-auto max-w-none shrink-0 object-contain"
+              />
+            </li>
+            <li aria-hidden="true">
+              <img
+                src="images/kata.svg"
+                alt=""
+                class="w-auto max-w-none shrink-0 object-contain"
+              />
+            </li>
+            <li aria-hidden="true">
+              <img
+                src="images/zoom.svg"
+                alt=""
+                class="w-auto max-w-none shrink-0 object-contain"
+              />
+            </li>
+            <li aria-hidden="true">
+              <img
+                src="images/lincon.svg"
+                alt=""
+                class="w-auto max-w-none shrink-0 object-contain"
+              />
+            </li>
+          </ul>
+
+          <!-- Optional Pause / Play Button -->
+          <div class="mt-4 flex justify-center">
+            <button
+              id="toggleMarquee"
+              type="button"
+              aria-label="Pause or play logos"
+              class="flex h-8 w-8 items-center justify-center rounded-full border border-gray-300 bg-white text-sm text-gray-800 shadow-sm hover:bg-gray-100"
+            >
+              ⏸
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="AiIntegeation flex flex-col text-white bg-gray-950 from-neutral-500 "
+      >
+        <div class="centext justify-center text-center py-4">
+          <p class="font-bold text-xl">AI integrations</p>
+          <h2 class="text-2xl py-2 text-wrap">
+            Bring Dropbox content 
+            into your favorite AI tools
+          </h2>
+          <p class="font-medium text-wrap  ">
+            Connect Dropbox with leading AI platforms to summarize content,
+            create shared links, and save work back > to Dropbox—all without
+            switching tools.
+          </p>
+          <a href="" class="flex gap-2 justify-center items-center py-4 ">
+            <span class="font-bold">See all integrations</span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- openAi code -->
+
+        <div class="AiIcon flex flex-col items-center px-12">
+          <div class="OpenAi">
+            <img
+              class="w-12 h-12"
+              src="images/AiIntegration/openAi.svg"
+              alt=""
+            />
+            <h3 class="py-4 text-2xl font-medium">Open AI</h3>
+            <p
+              class="max-w-xl text-base font-normal leading-relaxed text-white/85"
+            >
+              Dropbox files are now easier to find and work with across ChatGPT.
+              Bring in what you need as you work, then organize, share, and act
+              without breaking your workflow
+            </p>
+            <a href="" class="flex pt-4 mb-8 gap-2">
+              <span class="text-white/85 font-medium underline underline-offset-4 decoration-text-white/85">Connect now</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
               >
-                <!-- Set 1 -->
-                <li>
-                  <img
-                    src="images/mecleran.svg"
-                    alt="McLaren"
-                    class=" shrink-0 object-contain"
-                  />
-                </li>
-                <li>
-                  <img
-                    src="images/crunch.svg"
-                    alt="Crunch"
-                    class=" shrink-0 object-contain"
-                  />
-                </li>
-                <li>
-                  <img
-                    src="images/cirque.svg"
-                    alt="Cirque du Soleil"
-                    class=" shrink-0 object-contain"
-                  />
-                </li>
-                <li>
-                  <img
-                    src="images/wag.svg"
-                    alt="Wag!"
-                    class=" shrink-0 object-contain"
-                  />
-                </li>
-                <li>
-                  <img
-                    src="images/hydro.svg"
-                    alt="Hydro Flask"
-                    class=" shrink-0 object-contain"
-                  />
-                </li>
-                <li>
-                  <img
-                    src="images/kata.svg"
-                    alt="Kata"
-                    class=" shrink-0 object-contain"
-                  />
-                </li>
-                <li>
-                  <img
-                    src="images/zoom.svg"
-                    alt="Zoom"
-                    class=" shrink-0 object-contain"
-                  />
-                </li>
-                <li>
-                  <img
-                    src="images/lincon.svg"
-                    alt="Lincoln Center"
-                    class=" shrink-0 object-contain"
-                  />
-                </li>
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
 
-                <!-- Set 2 (Seamless infinite loop ke liye duplicate) -->
-                <li aria-hidden="true">
-                  <img
-                    src="images/mecleran.svg"
-                    alt=""
-                    class=" shrink-0 object-contain"
-                  />
-                </li>
-                <li aria-hidden="true">
-                  <img
-                    src="images/crunch.svg"
-                    alt=""
-                    class=" shrink-0 object-contain"
-                  />
-                </li>
-                <li aria-hidden="true">
-                  <img
-                    src="images/cirque.svg"
-                    alt=""
-                    class=" shrink-0 object-contain"
-                  />
-                </li>
-                <li aria-hidden="true">
-                  <img
-                    src="images/wag.svg"
-                    alt=""
-                    class=" shrink-0 object-contain"
-                  />
-                </li>
-                <li aria-hidden="true">
-                  <img
-                    src="images/hydro.svg"
-                    alt=""
-                    class=" shrink-0 object-contain"
-                  />
-                </li>
-                <li aria-hidden="true">
-                  <img
-                    src="images/kata.svg"
-                    alt=""
-                    class=" shrink-0 object-contain"
-                  />
-                </li>
-                <li aria-hidden="true">
-                  <img
-                    src="images/zoom.svg"
-                    alt=""
-                    class=" shrink-0 object-contain"
-                  />
-                </li>
-                <li aria-hidden="true">
-                  <img
-                    src="images/lincon.svg"
-                    alt=""
-                    class=" shrink-0 object-contain"
-                  />
-                </li>
-              </ul>
+          <!-- Anthropic -->
 
-              <!-- Optional Pause / Play Button -->
-              <div class="mt-4 flex justify-center">
-                <button
-                  id="toggleMarquee"
-                  type="button"
-                  aria-label="Pause or play logos"
-                  class="flex h-8 w-8 items-center justify-center rounded-full border border-gray-300 bg-white text-sm text-gray-800 shadow-sm hover:bg-gray-100"
-                >
-                  ⏸
-                </button>
-              </div>
-            </div>
+          <div class="AnthropicIcon">
+            <img
+              class="w-12 h-12"
+              src="images/AiIntegration/authropic.svg"
+              alt=""
+            />
+            <h3 class="py-4 text-2xl font-medium">Anthropic</h3>
+            <p class="max-w-xl text-base font-normal leading-relaxed text-white/85">
+              Ground Claude in your Dropbox knowledge to search, analyze, and
+              review documents with the context you need.
+            </p>
+            <a href="" class="flex pt-4 mb-8 gap-2">
+              <span class="text-white/85 font-medium underline underline-offset-4 decoration-text-white/85">Connect now</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Google Gemini -->
+          <div class="GoogleGemini">
+            <img
+              class="w-12 h-12"
+              src="images/AiIntegration/google_gemini.svg"
+              alt=""
+            />
+            <h3 class="py-4 text-2xl font-medium">GoogleGemini</h3>
+            <p class="max-w-xl text-base font-normal leading-relaxed text-white/85">
+              Pair Dropbox with Gemini chat and Gemini Spark to build on your
+              ideas and move them forward—all while keeping access and approvals
+              in place.
+            </p>
+            <a href="" class="flex pt-4 mb-8 gap-2">
+              <span class="text-white/85 font-medium underline underline-offset-4 decoration-text-white/85">Connect now</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- SpaceXAI -->
+
+          <div class="SpaceXAI">
+            <img
+              class="w-12 h-12"
+              src="images/AiIntegration/spaceX_Ai.svg"
+              alt=""
+            />
+            <h3 class="py-4 text-2xl font-medium">SpaceXAI</h3>
+            <p class="max-w-xl text-base font-normal leading-relaxed text-white/85">
+              Use the Dropbox integration for SpaceXAI to reference files and
+              other content as you build, then save your work back to your
+              project folders without breaking your workflow.
+            </p>
+            <a href="" class="flex pt-4 mb-8 gap-2">
+              <span class="text-white/85 font-medium underline underline-offset-4 decoration-text-white/85">Connect now</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+          <!-- Meta Muse -->
+
+          <div class="MetaMuse">
+            <img
+              class="w-12 h-12"
+              src="images/AiIntegration/meta_muse.svg"
+              alt=""
+            />
+            <h3 class="py-4 text-2xl font-medium">Meta Muse</h3>
+            <p class="max-w-xl text-base font-normal leading-relaxed text-white/85">
+              Lean on your Muse agent to find Dropbox content, put files in the
+              right place, share materials, request what’s missing, and more.
+            </p>
+            <a href="" class="flex pt-4 mb-8 gap-2">
+              <span class="text-white/85 font-medium underline underline-offset-4 decoration-text-white/85">Connect now</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Microsoft -->
+
+          <div class="Microsoft">
+            <img
+              class="w-12 h-12"
+              src="images/AiIntegration/microsoft.svg"
+              alt=""
+            />
+            <h3 class="py-4 text-2xl font-medium">Microsoft</h3>
+            <p class="max-w-xl text-base font-normal leading-relaxed text-white/85">
+              Tap into your Dropbox content with Microsoft Copilot to answer
+              questions, draft proposals, and surface insights.
+            </p>
+            <a href="" class="flex pt-4 mb-8 gap-2">
+              <span class="text-white/85 font-medium underline underline-offset-4 decoration-text-white/85">Connect now</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
           </div>
         </div>
       </section>
